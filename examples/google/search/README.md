@@ -2,6 +2,11 @@
 
 This example demonstrates how to use the Google Search tool with an AI agent for interactive conversations. The tool uses Google's Custom Search API to search for real-time web content, news, and information across all topics.
 
+> [!IMPORTANT]
+> Google's [Custom Search JSON API](https://developers.google.com/custom-search/v1/overview) is closed to new customers. Google will discontinue the service on **January 1, 2027**. You can run this example only if you already have API access and the service is still available.
+>
+> The same deadline applies to the Google provider in [Claude Code's web search tool](../../../tool/claudecode/web_search.go), but not to its default provider, DuckDuckGo. This example uses Google directly and does not fall back to DuckDuckGo.
+
 ## Prerequisites
 
 Make sure you have Go installed and the project dependencies are available.
@@ -17,12 +22,7 @@ The example requires the following environment variables:
 | `OPENAI_API_KEY` | API key for the model service | **Yes** | `` |
 | `OPENAI_BASE_URL` | Base URL for the model API endpoint | No | `https://api.openai.com/v1` |
 
-**Note**: Both `GOOGLE_API_KEY` and `GOOGLE_SEARCH_ENGINE_ID` are required for the Google Search tool to work. You need to:
-
-1. Create a Google Cloud project and enable the Custom Search API
-2. Create API credentials (API key)
-3. Create a Custom Search Engine at [Google Programmable Search Engine](https://developers.google.com/custom-search/v1)
-4. Get your Search Engine ID from the control panel
+If you already have access, set `GOOGLE_API_KEY` to an API key from your existing Google Cloud project with the Custom Search JSON API enabled. Set `GOOGLE_SEARCH_ENGINE_ID` to the Search Engine ID from your [Programmable Search Engine](https://programmablesearchengine.google.com/controlpanel/all) control panel.
 
 ## Command Line Arguments
 
